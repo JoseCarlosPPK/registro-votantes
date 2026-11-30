@@ -175,6 +175,62 @@ cp .env.example .env
 npm start        # o `npm run dev`
 ```
 
-Copia el `Votos API token:` impreso por consola. Ver `votos/README.md`. La API de
-exportación CSV `GET /votos/export` se documenta al completar el bloque 4
-(`votos/docs/votos-api.md`, sección ampliada) y **no** forma parte de este bloque 3.
+Copia el `Votos API token:` impreso por consola. Ver `votos/README.md`.
+
+## `GET /votos/export` — exportación CSV (bloque 4)
+
+Descarga el listado de participación. `GET /votos/export` se resuelve como
+exportación, **no** como un DNI `export`. Requiere `Authorization: Bearer <token>`.
+**No** modifica `votos/data/votos.json`. Preflight `OPTIONS /votos/export` → `204` sin
+token. `GET /votos/export` sin token / token incorrecto → `401 {"error":"Unauthorized"}`,
+sin descargar CSV. `GET /votos/export` **se registra antes que `GET /votos/<dni>`**.
+
+### Cabeceras de respuesta
+
+| Cabecera | Valor |
+| --- | --- |
+| `Content-Type` | `text/csv; charset=utf-8` |
+| `Content-Disposition` | `attachment; filename="votaciones_DD_MM_AAAA.csv"` |
+
+### Cuerpo CSV
+
+- Cabecera exacta `dni,hora`.
+- **Una fila por voto**, con `dni` normalizado e `hora` ISO 8601 UTC del registro.
+- **Orden por hora ascendente**.
+- **Escapado RFC 4180**: se entrecomilla el valor y se duplican comillas internas si
+  contiene coma, comilla, `\r` o `\n`.
+- **UTF-8 sin BOM**. (En los datos actuales `dni`/`hora` no llevan acentos.)
+- Sin votos: solo la cabecera `dni,hora` (CSV válido).
+
+```csv
+dni,hora
+12345678Z,2026-11-27T09:15:30.000Z
+87654321X,2026-11-27T09:15:31.000Z
+```
+
+### Nombre del archivo
+
+`votaciones_DD_MM_AAAA.csv`, con **día y mes a dos dígitos** y **año a cuatro**, usando
+la **fecha del día de la exportación en `Europe/Madrid`** (no la fecha UTC). Una
+exportación a las `00:30` locales no lleva el día anterior. Reloj inyectable en el
+servidor. Ejemplo `27/11/2026` → `votaciones_27_11_2026.csv`.
+
+### Ejemplo `curl`
+
+```bash
+TOKEN="<token de la consola>"
+
+# descargar a un archivo (nombre fijo) y ver cabeceras
+curl -sS \
+  -H "Authorization: Bearer $TOKEN" \
+  -D /tmp/cabeceras.txt \
+  -o votaciones.csv \
+  http://localhost:4000/votos/export
+
+# 401 sin token
+curl -i http://localhost:4000/votos/export
+```
+
+`Content-Type: text/csv; charset=utf-8`,
+`Content-Disposition: attachment; filename="votaciones_DD_MM_AAAA.csv"`, cuerpo con
+`dni,hora` + filas.

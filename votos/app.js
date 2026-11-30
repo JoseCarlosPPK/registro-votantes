@@ -6,6 +6,8 @@ const cors = require('cors');
 const { generateToken, isAuthorized } = require('./token');
 const { normalizeDni } = require('./dni');
 const { createVotosStore, DEFAULT_DATA_PATH } = require('./store');
+const { serializeVotosCsv } = require('./csv');
+const { buildExportFilename } = require('./export-filename');
 
 function notFound(res) {
   res.status(404).json({ error: 'Not found' });
@@ -97,7 +99,16 @@ function createVotosApp({
   });
 
   // ---- GET /votos/export (bloque 4) ----
-  // `/votos/export` se registrará antes que `/votos/:dni`; aquí no se implementa.
+  // Se registra ANTES que `GET /votos/:dni`. CSV `dni,hora`, auth, no modifica votos.
+  app.get('/votos/export', requireAuth, (req, res) => {
+    const csv = serializeVotosCsv(votesStore.all());
+    const filename = buildExportFilename(clock());
+
+    res.status(200);
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.send(csv);
+  });
 
   // ---- GET /votos/<dni> (estado) ----
   app.get('/votos/:dni', requireAuth, (req, res) => {
