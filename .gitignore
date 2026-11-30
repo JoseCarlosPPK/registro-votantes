@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Datos de votos generados en tiempo de ejecución
+votos/data/votos.json
+
+# Cobertura y logs
+coverage/
+logs/
+*.log
+npm-debug.log*
