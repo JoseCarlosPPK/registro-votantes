@@ -40,10 +40,10 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 
 ## 4. Exportación CSV
 
-- [ ] 4.1 Implementar el serializador CSV con cabecera `dni,hora`, una fila por voto, orden por hora ascendente y escapado RFC 4180 de comas, comillas y saltos de línea. Verificar con pruebas unitarias de CSV vacío, varios votos y valores con caracteres especiales.
-- [ ] 4.2 Implementar el cálculo del nombre `votaciones_DD_MM_AAAA.csv` usando la fecha en `Europe/Madrid` y un reloj inyectable. Verificar con pruebas para el 27/11/2026 y para las 00:30 locales, comprobando que no se usa la fecha UTC.
-- [ ] 4.3 Implementar `GET /votos/export` con autenticación, `Content-Type: text/csv; charset=utf-8`, `Content-Disposition: attachment` con el nombre calculado y cuerpo CSV. Verificar con pruebas HTTP de descarga correcta, cabecera de archivo, 401 sin token, que `GET /votos/export` se resuelve como exportación y no como un DNI, y que el preflight CORS responde 204.
-- [ ] 4.4 Ampliar `votos/docs/votos-api.md` con el endpoint de exportación, formato del CSV y nombre del archivo. Verificar que el ejemplo de descarga produce un archivo con la cabecera y las filas esperadas.
+- [x] 4.1 Implementar el serializador CSV con cabecera `dni,hora`, una fila por voto, orden por hora ascendente y escapado RFC 4180 de comas, comillas y saltos de línea. Verificar con pruebas unitarias de CSV vacío, varios votos y valores con caracteres especiales.
+- [x] 4.2 Implementar el cálculo del nombre `votaciones_DD_MM_AAAA.csv` usando la fecha en `Europe/Madrid` y un reloj inyectable. Verificar con pruebas para el 27/11/2026 y para las 00:30 locales, comprobando que no se usa la fecha UTC.
+- [x] 4.3 Implementar `GET /votos/export` con autenticación, `Content-Type: text/csv; charset=utf-8`, `Content-Disposition: attachment` con el nombre calculado y cuerpo CSV. Verificar con pruebas HTTP de descarga correcta, cabecera de archivo, 401 sin token, que `GET /votos/export` se resuelve como exportación y no como un DNI, y que el preflight CORS responde 204.
+- [x] 4.4 Ampliar `votos/docs/votos-api.md` con el endpoint de exportación, formato del CSV y nombre del archivo. Verificar que el ejemplo de descarga produce un archivo con la cabecera y las filas esperadas.
 
 ## 5. Frontend estático
 
