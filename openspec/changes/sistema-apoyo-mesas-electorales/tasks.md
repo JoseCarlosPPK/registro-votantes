@@ -32,11 +32,11 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 
 ## 3. API de votos: registro y estado
 
-- [ ] 3.1 Implementar el almacén de votos con carga de `votos/data/votos.json`, objeto indexado por DNI, escritura atómica mediante archivo temporal y cola de escritura, y arranque con objeto vacío si el archivo no existe. Verificar con pruebas de persistencia tras recargar el módulo, de ausencia de duplicados y de fallo explícito ante un JSON corrupto.
-- [ ] 3.2 Implementar `POST /votos` con autenticación por el token generado al arrancar, validación del cuerpo, normalización del DNI, respuesta 201 con `dni` y `hora` ISO 8601 UTC, y errores 400, 401 y 409, incluido JSON malformado como 400. No debe consultar `censo.json` ni la API del censo. Verificar con pruebas HTTP de cada código, de la normalización, del registro de un DNI no presente en `censo.json` y de que la hora procede del reloj del servidor.
-- [ ] 3.3 Implementar `GET /votos/<dni>` con autenticación y respuesta `haVotado`/`hora`, incluyendo 200 para votante y no votante (aunque el DNI no esté en el censo) y 401 sin token, y normalización del DNI en la ruta. Verificar con pruebas HTTP de los casos y de la normalización.
-- [ ] 3.4 Documentar los endpoints de registro y estado en `votos/docs/votos-api.md`, con el token de consola, cuerpos, códigos y ejemplos. Verificar que los ejemplos `curl` funcionan contra el servidor de votos arrancado.
-- [ ] 3.5 Configurar CORS en la API de votos para `FRONTEND_ORIGIN`, métodos `GET, POST, OPTIONS` y cabeceras `Authorization, Content-Type`, con preflight `204` sin token. Verificar con pruebas HTTP de preflight permitido y de que las rutas no definidas siguen respondiendo 404.
+- [x] 3.1 Implementar el almacén de votos con carga de `votos/data/votos.json`, objeto indexado por DNI, escritura atómica mediante archivo temporal y cola de escritura, y arranque con objeto vacío si el archivo no existe. Verificar con pruebas de persistencia tras recargar el módulo, de ausencia de duplicados y de fallo explícito ante un JSON corrupto.
+- [x] 3.2 Implementar `POST /votos` con autenticación por el token generado al arrancar, validación del cuerpo, normalización del DNI, respuesta 201 con `dni` y `hora` ISO 8601 UTC, y errores 400, 401 y 409, incluido JSON malformado como 400. No debe consultar `censo.json` ni la API del censo. Verificar con pruebas HTTP de cada código, de la normalización, del registro de un DNI no presente en `censo.json` y de que la hora procede del reloj del servidor.
+- [x] 3.3 Implementar `GET /votos/<dni>` con autenticación y respuesta `haVotado`/`hora`, incluyendo 200 para votante y no votante (aunque el DNI no esté en el censo) y 401 sin token, y normalización del DNI en la ruta. Verificar con pruebas HTTP de los casos y de la normalización.
+- [x] 3.4 Documentar los endpoints de registro y estado en `votos/docs/votos-api.md`, con el token de consola, cuerpos, códigos y ejemplos. Verificar que los ejemplos `curl` funcionan contra el servidor de votos arrancado.
+- [x] 3.5 Configurar CORS en la API de votos para `FRONTEND_ORIGIN`, métodos `GET, POST, OPTIONS` y cabeceras `Authorization, Content-Type`, con preflight `204` sin token. Verificar con pruebas HTTP de preflight permitido y de que las rutas no definidas siguen respondiendo 404.
 
 ## 4. Exportación CSV
 
