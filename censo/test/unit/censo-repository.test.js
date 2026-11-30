@@ -15,21 +15,21 @@ const PERSONAS = [
     nombre: 'Ana',
     apellidos: 'Pérez Gómez',
     direccion: 'Calle Mayor 1',
-    fechaNacimiento: '1990-05-14',
+    fechaNacimiento: '14-05-1990',
   },
   {
     dni: '87654321X',
     nombre: 'Luis',
     apellidos: 'Martín Ruiz',
     direccion: 'Avenida del Sol 22',
-    fechaNacimiento: '1985-11-02',
+    fechaNacimiento: '02-11-1985',
   },
   {
     dni: '00000000T',
     nombre: 'Carmen',
     apellidos: 'Sanz López',
     direccion: 'Plaza Nueva 3',
-    fechaNacimiento: '2000-01-30',
+    fechaNacimiento: '30-01-2000',
   },
 ];
 
@@ -106,7 +106,7 @@ test('findByDni compara también el DNI almacenado normalizado', async () => {
       nombre: 'Ana',
       apellidos: 'Pérez Gómez',
       direccion: 'Calle Mayor 1',
-      fechaNacimiento: '1990-05-14',
+      fechaNacimiento: '14-05-1990',
     },
   ];
 

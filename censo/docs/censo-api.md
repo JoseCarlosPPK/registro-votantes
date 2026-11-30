@@ -82,7 +82,7 @@ codificar espacios correctamente en la URL.
       "nombre": "Ana",
       "apellidos": "García López",
       "direccion": "Calle Mayor 12, 3ºB",
-      "fechaNacimiento": "1985-04-17"
+      "fechaNacimiento": "17-04-1985"
     }
   ]
 }
@@ -91,7 +91,7 @@ codificar espacios correctamente en la URL.
 - `total`: número de coincidencias (no el tamaño del censo).
 - `personas`: array; cada elemento tiene exactamente los campos `dni`, `nombre`,
   `apellidos`, `direccion`, `fechaNacimiento`.
-- `fechaNacimiento`: cadena en formato ISO 8601 `AAAA-MM-DD`.
+- `fechaNacimiento`: cadena en formato `DD-MM-AAAA`.
 
 **DNI sin coincidencias** (`200 OK`, no es error):
 
