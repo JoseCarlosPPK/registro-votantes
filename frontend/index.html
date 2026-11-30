@@ -13,9 +13,73 @@
     </header>
 
     <main id="contenido">
-      <p class="aviso">Interfaz en construcción.</p>
+      <section class="panel-config" aria-labelledby="config-titulo">
+        <details id="configuracion">
+          <summary id="config-titulo">Configuración de acceso</summary>
+          <p class="ayuda">
+            Copia los tokens que imprime cada API al arrancar. Se guardan solo en esta
+            pestaña (<code>sessionStorage</code>) y se envían únicamente en la cabecera
+            <code>Authorization</code>. No se incluyen en el HTML ni en la URL.
+          </p>
+          <div class="campo">
+            <label for="token-censo">Token del censo</label>
+            <input
+              id="token-censo"
+              name="token-censo"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="token-censo-ayuda"
+            />
+            <p id="token-censo-ayuda" class="ayuda">Token impreso por la API del censo al arrancar.</p>
+          </div>
+          <div class="campo">
+            <label for="token-votos">Token de votos</label>
+            <input
+              id="token-votos"
+              name="token-votos"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="token-votos-ayuda"
+            />
+            <p id="token-votos-ayuda" class="ayuda">Token impreso por la API de votos al arrancar.</p>
+          </div>
+          <button type="button" id="guardar-tokens">Guardar tokens</button>
+          <p id="config-estado" class="ayuda" role="status" aria-live="polite"></p>
+        </details>
+      </section>
+
+      <section aria-labelledby="buscar-titulo">
+        <h2 id="buscar-titulo">Consultar votante</h2>
+        <form id="form-busqueda" novalidate>
+          <div class="campo">
+            <label for="dni">DNI</label>
+            <input
+              id="dni"
+              name="dni"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              inputmode="text"
+              aria-describedby="dni-ayuda"
+            />
+            <p id="dni-ayuda" class="ayuda">
+              Introduce el DNI; se ignoran los espacios exteriores y se pasa a mayúsculas.
+              Pulsa <kbd>Enter</kbd> o «Buscar».
+            </p>
+          </div>
+          <button type="submit" id="btn-buscar">Buscar</button>
+        </form>
+
+        <p id="estado" class="mensaje" role="status" aria-live="polite"></p>
+        <div id="resultados" aria-live="polite"></div>
+      </section>
     </main>
 
+    <!-- config.js (script clásico) define window.APP_CONFIG antes del módulo de app. -->
+    <script src="config.js"></script>
     <script type="module" src="app.js"></script>
   </body>
 </html>
