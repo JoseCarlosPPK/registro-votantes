@@ -82,3 +82,11 @@ El contrato detallado de los endpoints estará en [`docs/votos-api.md`](docs/vot
 
 - Define `FRONTEND_ORIGIN` en esta API con el origen exacto desde el que se publica `frontend/`.
 - Si el servidor web aplica una política CSP, incluye las URL de ambas APIs en `connect-src`.
+
+## 🟡 CommonJS en vez de ES Modules
+
+> 🟡 **Advertencia**: este paquete usa **CommonJS** (`require`/`module.exports`) en lugar
+> de **ES Modules** (`import`/`export`). Es una elección deliberada para mantener el
+> ejemplo simple y compatible con el flujo actual, pero unificar todo el proyecto en ES
+> Modules sería una mejora recomendada (consistencia con `frontend/`, tree-shaking y mejor
+> soporte de herramientas modernas).
