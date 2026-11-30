@@ -47,12 +47,12 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 
 ## 5. Frontend estático
 
-- [ ] 5.1 Crear `frontend/index.html`, `frontend/styles.css`, `frontend/app.js` y `frontend/config.js`; `config.js` debe definir las URLs base de la API del censo y de la API de votos. El panel de configuración de tokens se guarda en `sessionStorage` y se envía solo en la cabecera `Authorization`. Verificar que los tokens no aparecen en el HTML ni en la URL, que cambiar `config.js` redirige las peticiones y que un `401` pide actualizar el token.
-- [ ] 5.2 Implementar la búsqueda por DNI contra la API del censo con envío por `Enter`, estado de carga y mensajes diferenciados para DNI vacío, 401, 404 y error de red/CORS. Verificar manualmente cada caso, incluida la búsqueda con espacios y letra minúscula.
-- [ ] 5.3 Implementar la ficha del votante con DNI, nombre y apellidos, dirección, fecha de nacimiento, estado de voto y hora; deshabilitar el registro si ya votó y manejar 409 al intentar duplicar. Verificar manualmente el flujo de consulta, registro y duplicado.
-- [ ] 5.4 Implementar la descarga del CSV usando el nombre de `Content-Disposition` y un fallback calculado en el navegador. Verificar manualmente que el archivo descargado se llama `votaciones_DD_MM_AAAA.csv` y contiene DNI y hora.
-- [ ] 5.5 Revisar accesibilidad y operación con teclado: foco visible, etiquetas en los campos, botones deshabilitados durante las peticiones y mensajes anunciados en una región `aria-live`. Verificar con una pasada manual solo de teclado y con el lector de pantalla del sistema.
-- [ ] 5.6 Verificar que `frontend/` se sirve como estáticos por un servidor web externo y que la API de votos no sirve esos archivos; comprobar el CORS y recorrer búsqueda, registro, estado y exportación desde el navegador. Si el servidor aplica CSP, comprobar que no bloquea las llamadas.
+- [x] 5.1 Crear `frontend/index.html`, `frontend/styles.css`, `frontend/app.js` y `frontend/config.js`; `config.js` debe definir las URLs base de la API del censo y de la API de votos. El panel de configuración de tokens se guarda en `sessionStorage` y se envía solo en la cabecera `Authorization`. Verificar que los tokens no aparecen en el HTML ni en la URL, que cambiar `config.js` redirige las peticiones y que un `401` pide actualizar el token.
+- [x] 5.2 Implementar la búsqueda por DNI contra la API del censo con envío por `Enter`, estado de carga y mensajes diferenciados para DNI vacío, 401, 404 y error de red/CORS. Verificar manualmente cada caso, incluida la búsqueda con espacios y letra minúscula.
+- [x] 5.3 Implementar la ficha del votante con DNI, nombre y apellidos, dirección, fecha de nacimiento, estado de voto y hora; deshabilitar el registro si ya votó y manejar 409 al intentar duplicar. Verificar manualmente el flujo de consulta, registro y duplicado.
+- [x] 5.4 Implementar la descarga del CSV usando el nombre de `Content-Disposition` y un fallback calculado en el navegador. Verificar manualmente que el archivo descargado se llama `votaciones_DD_MM_AAAA.csv` y contiene DNI y hora.
+- [x] 5.5 Revisar accesibilidad y operación con teclado: foco visible, etiquetas en los campos, botones deshabilitados durante las peticiones y mensajes anunciados en una región `aria-live`. Verificar con una pasada manual solo de teclado y con el lector de pantalla del sistema.
+- [x] 5.6 Verificar que `frontend/` se sirve como estáticos por un servidor web externo y que la API de votos no sirve esos archivos; comprobar el CORS y recorrer búsqueda, registro, estado y exportación desde el navegador. Si el servidor aplica CSP, comprobar que no bloquea las llamadas.
 
 ## 6. Integración y verificación final
 
