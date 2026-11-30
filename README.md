@@ -50,7 +50,7 @@ make dev
 ```
 
 Equivalente a levantar `npm --prefix votos run dev` y `npm --prefix censo run dev` a la
-vez con `wait`. Requiere `npm install` en `votos/` y `censo/` y definir `FRONTEND_ORIGIN`
+vez. Requiere `npm install` en `votos/` y `censo/` y definir `FRONTEND_ORIGIN`
 en ambas APIs.
 
 ## 🟡 CommonJS en vez de ES Modules
