@@ -1,0 +1,24 @@
+{
+  "name": "votos-api",
+  "version": "1.0.0",
+  "description": "API de la mesa electoral para registrar votos, consultar su estado y exportar la participación en CSV",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "node --test test/unit/",
+    "test:integration": "node --test test/integration/"
+  },
+  "keywords": [
+    "votos",
+    "mesa-electoral"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
