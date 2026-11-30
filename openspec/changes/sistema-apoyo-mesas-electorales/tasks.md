@@ -61,11 +61,11 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 - [ ] 6.3 Revisar que `censo/data/censo.json` no se modifica tras consultas y que `votos/data/votos.json` solo cambia al registrar votos. Verificar comparando hashes o fechas de modificación antes y después.
 - [ ] 6.4 Ejecutar `openspec validate sistema-apoyo-mesas-electorales --strict` y corregir cualquier aviso de los artefactos. Verificar que la validación termina sin errores ni advertencias.
 - [ ] 6.5 Revisar el checklist de Definition of Done del diseño: tests, validación OpenSpec, documentación, CORS, salida de QA y tokens. Verificar que cada punto está marcado con su evidencia.
-- [ ] 6.6 Comprobar la higiene Git: `node_modules/`, `.env`, `votos/data/votos.json`, `coverage/` no están versionados; la rama del bloque está limpia y la PR lista para squash merge.
+- [ ] 6.6 Comprobar la higiene Git: `node_modules/`, `.env`, `votos/data/votos.json`, `coverage/` no están versionados; la rama del bloque está limpia y la PR lista para su revisión y fusión (el método de fusión lo decide el responsable).
 
 ## Seguimiento del flujo de trabajo
 
 - Revisar y aprobar los artefactos de planificación antes de implementar.
 - Implementar bloque a bloque en ramas `dev_<bloque>`, con un commit por tarea tras el pass de QA, usando `git commit -s` (signoff `Signed-off-by:`).
-- Abrir la PR con `gh` al cerrar cada bloque y fusionarla con squash merge tras la revisión.
+- Abrir la PR con `gh` al cerrar cada bloque. La fusión la realiza el responsable de la revisión; no se especifica el método de fusión.
 - Archivar el cambio una vez implementado y verificado.
