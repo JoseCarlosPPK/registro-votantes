@@ -56,12 +56,12 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 
 ## 6. Integración y verificación final
 
-- [ ] 6.1 Ejecutar `npm test` en `votos/` y `censo/` y comprobar que las suites unitaria e integración pasan sin pruebas omitidas. Verificar el resumen del runner y corregir cualquier fallo.
-- [ ] 6.2 Arrancar las dos APIs por separado y publicar `frontend/` con un servidor estático externo (no desde Express); copiar los tokens de consola y recorrer el flujo completo: buscar un DNI, registrar el voto, comprobar el estado, reiniciar los servidores, actualizar los tokens, verificar que el voto persiste y descargar el CSV. Verificar también 401 sin token, 501 en consulta no soportada del censo, 404 en ruta/método no soportado del censo y 404 en ruta desconocida de la API de votos.
-- [ ] 6.3 Revisar que `censo/data/censo.json` no se modifica tras consultas y que `votos/data/votos.json` solo cambia al registrar votos. Verificar comparando hashes o fechas de modificación antes y después.
-- [ ] 6.4 Ejecutar `openspec validate sistema-apoyo-mesas-electorales --strict` y corregir cualquier aviso de los artefactos. Verificar que la validación termina sin errores ni advertencias.
-- [ ] 6.5 Revisar el checklist de Definition of Done del diseño: tests, validación OpenSpec, documentación, CORS, salida de QA y tokens. Verificar que cada punto está marcado con su evidencia.
-- [ ] 6.6 Comprobar la higiene Git: `node_modules/`, `.env`, `votos/data/votos.json`, `coverage/` no están versionados; la rama del bloque está limpia y la PR lista para su revisión y fusión (el método de fusión lo decide el responsable).
+- [x] 6.1 Ejecutar `npm test` en `votos/` y `censo/` y comprobar que las suites unitaria e integración pasan sin pruebas omitidas. Verificar el resumen del runner y corregir cualquier fallo.
+- [x] 6.2 Arrancar las dos APIs por separado y publicar `frontend/` con un servidor estático externo (no desde Express); copiar los tokens de consola y recorrer el flujo completo: buscar un DNI, registrar el voto, comprobar el estado, reiniciar los servidores, actualizar los tokens, verificar que el voto persiste y descargar el CSV. Verificar también 401 sin token, 501 en consulta no soportada del censo, 404 en ruta/método no soportado del censo y 404 en ruta desconocida de la API de votos.
+- [x] 6.3 Revisar que `censo/data/censo.json` no se modifica tras consultas y que `votos/data/votos.json` solo cambia al registrar votos. Verificar comparando hashes o fechas de modificación antes y después.
+- [x] 6.4 Ejecutar `openspec validate sistema-apoyo-mesas-electorales --strict` y corregir cualquier aviso de los artefactos. Verificar que la validación termina sin errores ni advertencias.
+- [x] 6.5 Revisar el checklist de Definition of Done del diseño: tests, validación OpenSpec, documentación, CORS, salida de QA y tokens. Verificar que cada punto está marcado con su evidencia.
+- [x] 6.6 Comprobar la higiene Git: `node_modules/`, `.env`, `votos/data/votos.json`, `coverage/` no están versionados; la rama del bloque está limpia y la PR lista para su revisión y fusión (el método de fusión lo decide el responsable).
 
 ## Seguimiento del flujo de trabajo
 
