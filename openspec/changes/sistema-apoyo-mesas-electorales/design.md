@@ -135,7 +135,7 @@ Alternativa considerada: validar el DNI contra `censo.json` o contra `GET /censo
 
 - El DNI se normaliza con `trim()` y `toUpperCase()` antes de comparar, almacenar o buscar.
 - El DNI es la clave única de persona en el censo: `censo/data/censo.json` no contiene DNIs duplicados.
-- `censo/data/censo.json` es un array de objetos con `dni`, `nombre`, `apellidos`, `direccion` y `fechaNacimiento` (`AAAA-MM-DD`). Solo lo lee la API del censo.
+- `censo/data/censo.json` es un array de objetos con `dni`, `nombre`, `apellidos`, `direccion` y `fechaNacimiento` (`DD-MM-AAAA`). Solo lo lee la API del censo.
 - La respuesta de censo es `{"total": <n>, "personas": [...]}`; `total` cuenta coincidencias, no el tamaño del censo.
 - `votos/data/votos.json` es un objeto indexado por DNI normalizado: `{"12345678Z": {"dni": "12345678Z", "hora": "2026-11-27T09:15:30.000Z"}}`.
 - Se incluyen datos ficticios de ejemplo para poder probar la aplicación sin datos reales.
@@ -149,7 +149,7 @@ Alternativa considerada: validar el DNI contra `censo.json` o contra `GET /censo
 
 ### Exportación CSV
 
-- Columnas `dni,hora`, una fila por voto, ordenadas por hora ascendente.
+ - Columnas `DNI,fecha,hora,minuto,segundo`, una fila por voto, ordenadas por la marca temporal del registro ascendente.
 - Separador coma y escapado RFC 4180: se entrecomilla el valor y se duplican las comillas internas cuando contiene coma, comilla, `\r` o `\n`.
 - Codificación UTF-8 sin BOM; los valores exportados (DNI y hora ISO) no contienen acentos.
 - El nombre se calcula en `Europe/Madrid` con `Intl.DateTimeFormat` y se formatea como `votaciones_DD_MM_AAAA.csv`. Se usa la fecha local para que una exportación a las 00:30 no lleve el día anterior.

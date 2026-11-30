@@ -37,7 +37,7 @@ El archivo exportado SHALL llamarse `votaciones_DD_MM_AAAA.csv`, sustituyendo la
 
 ### Requirement: Contenido legible del CSV
 
-El CSV SHALL incluir una cabecera `dni,hora`, SHALL ordenar las filas por hora ascendente y SHALL escapar los valores que contengan comas, comillas o saltos de línea para que cada registro se mantenga en una sola fila. El archivo SHALL usar codificación UTF-8.
+El CSV SHALL incluir una cabecera `DNI,fecha,hora,minuto,segundo`, SHALL ordenar las filas por hora ascendente y SHALL escapar los valores que contengan comas, comillas o saltos de línea para que cada registro se mantenga en una sola fila. El archivo SHALL usar codificación UTF-8.
 
 #### Scenario: Valores con caracteres especiales
 

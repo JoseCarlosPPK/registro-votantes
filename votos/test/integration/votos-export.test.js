@@ -42,9 +42,9 @@ test('GET /votos/export se resuelve como exportación, no como DNI "export"', as
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-type') || '', /text\/csv/);
   const body = await response.text();
-  assert.ok(body.startsWith('dni,hora'), 'no es una consulta de estado haVotado');
+  assert.ok(body.startsWith('DNI,fecha,hora,minuto,segundo'), 'no es una consulta de estado haVotado');
   assert.ok(!body.includes('haVotado'));
-  assert.ok(body.includes('12345678Z,' + T1));
+  assert.ok(body.includes('12345678Z,27-11-2026,09,15,30'));
 });
 
 test('GET /votos/export con votos registrados descarga CSV con cabecera dni,hora orden por hora ascendente', async (t) => {
@@ -63,10 +63,10 @@ test('GET /votos/export con votos registrados descarga CSV con cabecera dni,hora
   const body = await response.text();
   assert.equal(
     body,
-    'dni,hora\n' +
-      'AAAAAAAAX,' + T0 + '\n' +
-      'BBBBBBBBX,' + T1 + '\n' +
-      'CCCCCCCCX,' + T2 + '\n',
+    'DNI,fecha,hora,minuto,segundo\n' +
+      'AAAAAAAAX,27-11-2026,09,15,29\n' +
+      'BBBBBBBBX,27-11-2026,09,15,30\n' +
+      'CCCCCCCCX,27-11-2026,09,15,31\n',
   );
 });
 
@@ -75,7 +75,7 @@ test('GET /votos/export sin votos descarga CSV válido solo con cabecera', async
 
   const response = await request(app.baseUrl, '/votos/export', { token: TEST_TOKEN });
   assert.equal(response.status, 200);
-  assert.equal(await response.text(), 'dni,hora\n');
+  assert.equal(await response.text(), 'DNI,fecha,hora,minuto,segundo\n');
 });
 
 test('Content-Disposition attachment con nombre votaciones_DD_MM_AAAA.csv en Europe/Madrid', async (t) => {

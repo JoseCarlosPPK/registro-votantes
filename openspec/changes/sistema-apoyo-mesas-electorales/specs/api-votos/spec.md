@@ -27,7 +27,7 @@ La API de votos SHALL exponer `POST /votos`, `GET /votos/<dni>` y `GET /votos/ex
 - **WHEN** se solicita `GET /votos/export` con un token válido
 - **THEN** HTTP 200 devuelve `Content-Type: text/csv; charset=utf-8`
 - **AND** `Content-Disposition: attachment; filename="votaciones_DD_MM_AAAA.csv"`
-- **AND** el cuerpo es CSV con cabecera `dni,hora`
+- **AND** el cuerpo es CSV con cabecera `DNI,fecha,hora,minuto,segundo`
 
 #### Scenario: Firma de los errores comunes
 

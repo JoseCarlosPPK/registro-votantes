@@ -194,18 +194,18 @@ sin descargar CSV. `GET /votos/export` **se registra antes que `GET /votos/<dni>
 
 ### Cuerpo CSV
 
-- Cabecera exacta `dni,hora`.
-- **Una fila por voto**, con `dni` normalizado e `hora` ISO 8601 UTC del registro.
+- Cabecera exacta `DNI,fecha,hora,minuto,segundo`.
+- **Una fila por voto**, con `DNI` normalizado y `fecha,hora,minuto,segundo` derivados de la `hora` ISO 8601 UTC del registro.
 - **Orden por hora ascendente**.
 - **Escapado RFC 4180**: se entrecomilla el valor y se duplican comillas internas si
   contiene coma, comilla, `\r` o `\n`.
 - **UTF-8 sin BOM**. (En los datos actuales `dni`/`hora` no llevan acentos.)
-- Sin votos: solo la cabecera `dni,hora` (CSV válido).
+- Sin votos: solo la cabecera `DNI,fecha,hora,minuto,segundo` (CSV válido).
 
 ```csv
-dni,hora
-12345678Z,2026-11-27T09:15:30.000Z
-87654321X,2026-11-27T09:15:31.000Z
+DNI,fecha,hora,minuto,segundo
+12345678Z,27-11-2026,09,15,30
+87654321X,27-11-2026,09,15,31
 ```
 
 ### Nombre del archivo
@@ -233,4 +233,4 @@ curl -i http://localhost:4000/votos/export
 
 `Content-Type: text/csv; charset=utf-8`,
 `Content-Disposition: attachment; filename="votaciones_DD_MM_AAAA.csv"`, cuerpo con
-`dni,hora` + filas.
+`DNI,fecha,hora,minuto,segundo` + filas.

@@ -51,13 +51,13 @@ El sistema SHALL exponer `GET /censo?dni=<valor>` como única operación funcion
 
 ### Requirement: Estructura de cada persona
 
-Cada elemento de `personas` SHALL incluir los campos `dni`, `nombre`, `apellidos`, `direccion` y `fechaNacimiento`, siendo la fecha de nacimiento una cadena en formato ISO 8601 `AAAA-MM-DD`.
+Cada elemento de `personas` SHALL incluir los campos `dni`, `nombre`, `apellidos`, `direccion` y `fechaNacimiento`, siendo la fecha de nacimiento una cadena en formato `DD-MM-AAAA`.
 
 #### Scenario: Campos devueltos
 
 - **WHEN** la consulta devuelve una persona
 - **THEN** el objeto de esa persona contiene los campos `dni`, `nombre`, `apellidos`, `direccion` y `fechaNacimiento`
-- **AND** `fechaNacimiento` tiene el formato `AAAA-MM-DD`
+- **AND** `fechaNacimiento` tiene el formato `DD-MM-AAAA`
 
 ### Requirement: Unicidad del DNI
 
