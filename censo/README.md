@@ -4,6 +4,9 @@ Simulación local del endpoint del censo municipal para consultar votantes por D
 
 La simulación es prescindible: puede sustituirse por cualquier endpoint que devuelva el mismo contrato y solo hay que cambiar `censoApiUrl` en `frontend/config.js`.
 
+> [!NOTE]
+> Los datos del DNI y asociados son **inventados** para simular un censo real.
+
 ## Requisitos
 
 - Node.js 22 o superior.
@@ -24,10 +27,10 @@ Copia el archivo de ejemplo y ajusta los valores:
 cp .env.example .env
 ```
 
-| Variable | Obligatoria | Valor por defecto | Descripción |
-| --- | --- | --- | --- |
-| `CENSO_PORT` | No | `4001` | Puerto HTTP de la API. |
-| `FRONTEND_ORIGIN` | Sí | — | Origen exacto del frontend (por ejemplo, `http://localhost:8080`). Determina el CORS. |
+| Variable          | Obligatoria | Valor por defecto | Descripción                                                                           |
+| ----------------- | ----------- | ----------------- | ------------------------------------------------------------------------------------- |
+| `CENSO_PORT`      | No          | `4001`            | Puerto HTTP de la API.                                                                |
+| `FRONTEND_ORIGIN` | Sí          | —                 | Origen exacto del frontend (por ejemplo, `http://localhost:8080`). Determina el CORS. |
 
 `FRONTEND_ORIGIN` no tiene valor por defecto: si falta o no es una URL `http`/`https` válida, el arranque termina con un error descriptivo y código distinto de cero. Los puertos deben ser enteros entre 1 y 65535.
 
@@ -75,12 +78,12 @@ El contrato detallado de `GET /censo?dni=...` está en [`docs/censo-api.md`](doc
 
 - Ajusta `frontend/config.js` con las URL base reales de ambas APIs:
 
-  ```js
-  window.APP_CONFIG = {
-    censoApiUrl: 'http://localhost:4001',
-    votesApiUrl: 'http://localhost:4000',
-  };
-  ```
+   ```js
+   window.APP_CONFIG = {
+      censoApiUrl: 'http://localhost:4001',
+      votesApiUrl: 'http://localhost:4000',
+   }
+   ```
 
 - Define `FRONTEND_ORIGIN` en esta API con el origen exacto desde el que se publica `frontend/`.
 - Si el servidor web aplica una política CSP, incluye las URL de ambas APIs en `connect-src`.

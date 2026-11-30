@@ -1,11 +1,11 @@
-.PHONY: dev
+.PHONY: dev votos censo
 
-# Arranca las dos APIs en paralelo y las detiene al pulsar Ctrl+C.
+# Arranca ambos servicios en paralelo sin usar '&' en el shell.
 dev:
-	@echo "Iniciando APIs... Puede parar con Ctrl+C\\n"
-	@npm --prefix votos run dev & \
-	PID1=$$!; \
-	npm --prefix censo run dev & \
-	PID2=$$!; \
-	trap 'kill $$PID1 $$PID2 2>/dev/null; wait $$PID1 $$PID2 2>/dev/null' INT TERM; \
-	wait $$PID1 $$PID2
+	@$(MAKE) -j2 votos censo
+
+votos:
+	@npm --prefix votos run dev
+
+censo:
+	@npm --prefix censo run dev
