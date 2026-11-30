@@ -67,7 +67,7 @@ Las pruebas arrancan la app en un puerto efímero y usan directorios temporales;
 
 ## Documentación de la API
 
-El contrato detallado de `GET /censo?dni=...` estará en [`docs/censo-api.md`](docs/censo-api.md).
+El contrato detallado de `GET /censo?dni=...` está en [`docs/censo-api.md`](docs/censo-api.md).
 
 ## Publicación del frontend
 

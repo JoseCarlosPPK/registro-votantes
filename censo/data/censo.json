@@ -1,0 +1,86 @@
+[
+  {
+    "dni": "12345678Z",
+    "nombre": "Ana",
+    "apellidos": "García López",
+    "direccion": "Calle Mayor 12, 3ºB",
+    "fechaNacimiento": "1985-04-17"
+  },
+  {
+    "dni": "00000001R",
+    "nombre": "Luis",
+    "apellidos": "Martínez Pérez",
+    "direccion": "Avenida de la Constitución 45",
+    "fechaNacimiento": "1972-11-03"
+  },
+  {
+    "dni": "00000002W",
+    "nombre": "María",
+    "apellidos": "Sánchez Ruiz",
+    "direccion": "Plaza del Ayuntamiento 2, 1ºA",
+    "fechaNacimiento": "1990-08-25"
+  },
+  {
+    "dni": "00000003A",
+    "nombre": "José",
+    "apellidos": "Fernández Díaz",
+    "direccion": "Calle Real 8",
+    "fechaNacimiento": "1963-01-30"
+  },
+  {
+    "dni": "00000004G",
+    "nombre": "Carmen",
+    "apellidos": "Rodríguez Gil",
+    "direccion": "Calle Nueva 27, 2ºC",
+    "fechaNacimiento": "1958-06-12"
+  },
+  {
+    "dni": "00000005M",
+    "nombre": "Javier",
+    "apellidos": "López Moreno",
+    "direccion": "Paseo de los Olivos 14",
+    "fechaNacimiento": "1994-02-08"
+  },
+  {
+    "dni": "00000006Y",
+    "nombre": "Lucía",
+    "apellidos": "Pérez Martín",
+    "direccion": "Calle de la Iglesia 3, 4ºA",
+    "fechaNacimiento": "1988-09-19"
+  },
+  {
+    "dni": "00000007F",
+    "nombre": "Antonio",
+    "apellidos": "Gómez Romero",
+    "direccion": "Avenida de Andalucía 102",
+    "fechaNacimiento": "1950-12-05"
+  },
+  {
+    "dni": "00000008P",
+    "nombre": "Elena",
+    "apellidos": "Torres Navarro",
+    "direccion": "Calle del Río 19, 1ºB",
+    "fechaNacimiento": "1997-03-22"
+  },
+  {
+    "dni": "00000009D",
+    "nombre": "Miguel",
+    "apellidos": "Ramírez Castro",
+    "direccion": "Calle San Juan 6",
+    "fechaNacimiento": "1979-07-14"
+  },
+  {
+    "dni": "00000010X",
+    "nombre": "Paula",
+    "apellidos": "Vázquez Iglesias",
+    "direccion": "Plaza de España 9, 5ºD",
+    "fechaNacimiento": "2000-10-01"
+  },
+  {
+    "dni": "00000011B",
+    "nombre": "David",
+    "apellidos": "Alonso Serrano",
+    "direccion": "Calle de las Flores 33",
+    "fechaNacimiento": "1968-05-27"
+  }
+]
