@@ -182,7 +182,7 @@ Alternativa considerada: validar el DNI contra `censo.json` o contra `GET /censo
 - Un commit por tarea, con Conventional Commits (`feat:`, `fix:`, `doc:`, `refactor:` o `chore:`) **y signoff**: `git commit -s`, que añade el trailer `Signed-off-by:`. El asunto identifica la tarea y el cuerpo resume qué se hizo y cómo se verificó.
 - Cada commit debe dejar la suite de la tarea en verde; no se commitea con tests rojos.
 - Al terminar el bloque, si todos los tests pasan, se abre una PR a GitHub con `gh pr create` contra `main`. La descripción incluye: resumen de lo hecho, tareas cubiertas, resultado de `npm test` en `votos/` y `censo/` y de `openspec validate --strict`, y la Definition of Done marcada.
-- La PR se revisa y se fusiona con squash merge para mantener `main` lineal.
+- La PR se revisa y su fusión la realiza el responsable de la revisión (no se especifica aquí el método de fusión).
 - `.gitignore` en la raíz: `node_modules/`, `.env`, `.env.*`, `!.env.example`, `votos/data/votos.json`, `coverage/`, logs. Se versionan `censo/data/censo.json`, los `.env.example`, los `package.json` y los `package-lock.json`.
 
 ### Estrategia de pruebas
@@ -203,7 +203,7 @@ Alternativa considerada: validar el DNI contra `censo.json` o contra `GET /censo
 - Flujo manual verificado desde el frontend servido como estático por un servidor web externo, incluidos CORS y actualización de tokens tras reinicio.
 - Documentación actualizada (`votos/README.md`, `censo/README.md`, `frontend/`, `votos/docs/`, `censo/docs/`).
 - Sin secretos ni `votos/data/votos.json` versionados.
-- PR revisada y fusionada con squash merge.
+- PR revisada y fusionada por el responsable de la revisión.
 - Cambio archivado con `openspec archive`.
 
 ## Riesgos / Compensaciones

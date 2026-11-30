@@ -32,18 +32,18 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 
 ## 3. API de votos: registro y estado
 
-- [ ] 3.1 Implementar el almacén de votos con carga de `votos/data/votos.json`, objeto indexado por DNI, escritura atómica mediante archivo temporal y cola de escritura, y arranque con objeto vacío si el archivo no existe. Verificar con pruebas de persistencia tras recargar el módulo, de ausencia de duplicados y de fallo explícito ante un JSON corrupto.
-- [ ] 3.2 Implementar `POST /votos` con autenticación por el token generado al arrancar, validación del cuerpo, normalización del DNI, respuesta 201 con `dni` y `hora` ISO 8601 UTC, y errores 400, 401 y 409, incluido JSON malformado como 400. No debe consultar `censo.json` ni la API del censo. Verificar con pruebas HTTP de cada código, de la normalización, del registro de un DNI no presente en `censo.json` y de que la hora procede del reloj del servidor.
-- [ ] 3.3 Implementar `GET /votos/<dni>` con autenticación y respuesta `haVotado`/`hora`, incluyendo 200 para votante y no votante (aunque el DNI no esté en el censo) y 401 sin token, y normalización del DNI en la ruta. Verificar con pruebas HTTP de los casos y de la normalización.
-- [ ] 3.4 Documentar los endpoints de registro y estado en `votos/docs/votos-api.md`, con el token de consola, cuerpos, códigos y ejemplos. Verificar que los ejemplos `curl` funcionan contra el servidor de votos arrancado.
-- [ ] 3.5 Configurar CORS en la API de votos para `FRONTEND_ORIGIN`, métodos `GET, POST, OPTIONS` y cabeceras `Authorization, Content-Type`, con preflight `204` sin token. Verificar con pruebas HTTP de preflight permitido y de que las rutas no definidas siguen respondiendo 404.
+- [x] 3.1 Implementar el almacén de votos con carga de `votos/data/votos.json`, objeto indexado por DNI, escritura atómica mediante archivo temporal y cola de escritura, y arranque con objeto vacío si el archivo no existe. Verificar con pruebas de persistencia tras recargar el módulo, de ausencia de duplicados y de fallo explícito ante un JSON corrupto.
+- [x] 3.2 Implementar `POST /votos` con autenticación por el token generado al arrancar, validación del cuerpo, normalización del DNI, respuesta 201 con `dni` y `hora` ISO 8601 UTC, y errores 400, 401 y 409, incluido JSON malformado como 400. No debe consultar `censo.json` ni la API del censo. Verificar con pruebas HTTP de cada código, de la normalización, del registro de un DNI no presente en `censo.json` y de que la hora procede del reloj del servidor.
+- [x] 3.3 Implementar `GET /votos/<dni>` con autenticación y respuesta `haVotado`/`hora`, incluyendo 200 para votante y no votante (aunque el DNI no esté en el censo) y 401 sin token, y normalización del DNI en la ruta. Verificar con pruebas HTTP de los casos y de la normalización.
+- [x] 3.4 Documentar los endpoints de registro y estado en `votos/docs/votos-api.md`, con el token de consola, cuerpos, códigos y ejemplos. Verificar que los ejemplos `curl` funcionan contra el servidor de votos arrancado.
+- [x] 3.5 Configurar CORS en la API de votos para `FRONTEND_ORIGIN`, métodos `GET, POST, OPTIONS` y cabeceras `Authorization, Content-Type`, con preflight `204` sin token. Verificar con pruebas HTTP de preflight permitido y de que las rutas no definidas siguen respondiendo 404.
 
 ## 4. Exportación CSV
 
-- [ ] 4.1 Implementar el serializador CSV con cabecera `dni,hora`, una fila por voto, orden por hora ascendente y escapado RFC 4180 de comas, comillas y saltos de línea. Verificar con pruebas unitarias de CSV vacío, varios votos y valores con caracteres especiales.
-- [ ] 4.2 Implementar el cálculo del nombre `votaciones_DD_MM_AAAA.csv` usando la fecha en `Europe/Madrid` y un reloj inyectable. Verificar con pruebas para el 27/11/2026 y para las 00:30 locales, comprobando que no se usa la fecha UTC.
-- [ ] 4.3 Implementar `GET /votos/export` con autenticación, `Content-Type: text/csv; charset=utf-8`, `Content-Disposition: attachment` con el nombre calculado y cuerpo CSV. Verificar con pruebas HTTP de descarga correcta, cabecera de archivo, 401 sin token, que `GET /votos/export` se resuelve como exportación y no como un DNI, y que el preflight CORS responde 204.
-- [ ] 4.4 Ampliar `votos/docs/votos-api.md` con el endpoint de exportación, formato del CSV y nombre del archivo. Verificar que el ejemplo de descarga produce un archivo con la cabecera y las filas esperadas.
+- [x] 4.1 Implementar el serializador CSV con cabecera `dni,hora`, una fila por voto, orden por hora ascendente y escapado RFC 4180 de comas, comillas y saltos de línea. Verificar con pruebas unitarias de CSV vacío, varios votos y valores con caracteres especiales.
+- [x] 4.2 Implementar el cálculo del nombre `votaciones_DD_MM_AAAA.csv` usando la fecha en `Europe/Madrid` y un reloj inyectable. Verificar con pruebas para el 27/11/2026 y para las 00:30 locales, comprobando que no se usa la fecha UTC.
+- [x] 4.3 Implementar `GET /votos/export` con autenticación, `Content-Type: text/csv; charset=utf-8`, `Content-Disposition: attachment` con el nombre calculado y cuerpo CSV. Verificar con pruebas HTTP de descarga correcta, cabecera de archivo, 401 sin token, que `GET /votos/export` se resuelve como exportación y no como un DNI, y que el preflight CORS responde 204.
+- [x] 4.4 Ampliar `votos/docs/votos-api.md` con el endpoint de exportación, formato del CSV y nombre del archivo. Verificar que el ejemplo de descarga produce un archivo con la cabecera y las filas esperadas.
 
 ## 5. Frontend estático
 
@@ -61,11 +61,11 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 - [ ] 6.3 Revisar que `censo/data/censo.json` no se modifica tras consultas y que `votos/data/votos.json` solo cambia al registrar votos. Verificar comparando hashes o fechas de modificación antes y después.
 - [ ] 6.4 Ejecutar `openspec validate sistema-apoyo-mesas-electorales --strict` y corregir cualquier aviso de los artefactos. Verificar que la validación termina sin errores ni advertencias.
 - [ ] 6.5 Revisar el checklist de Definition of Done del diseño: tests, validación OpenSpec, documentación, CORS, salida de QA y tokens. Verificar que cada punto está marcado con su evidencia.
-- [ ] 6.6 Comprobar la higiene Git: `node_modules/`, `.env`, `votos/data/votos.json`, `coverage/` no están versionados; la rama del bloque está limpia y la PR lista para squash merge.
+- [ ] 6.6 Comprobar la higiene Git: `node_modules/`, `.env`, `votos/data/votos.json`, `coverage/` no están versionados; la rama del bloque está limpia y la PR lista para su revisión y fusión (el método de fusión lo decide el responsable).
 
 ## Seguimiento del flujo de trabajo
 
 - Revisar y aprobar los artefactos de planificación antes de implementar.
 - Implementar bloque a bloque en ramas `dev_<bloque>`, con un commit por tarea tras el pass de QA, usando `git commit -s` (signoff `Signed-off-by:`).
-- Abrir la PR con `gh` al cerrar cada bloque y fusionarla con squash merge tras la revisión.
+- Abrir la PR con `gh` al cerrar cada bloque. La fusión la realiza el responsable de la revisión; no se especifica el método de fusión.
 - Archivar el cambio una vez implementado y verificado.
