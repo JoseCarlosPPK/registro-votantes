@@ -36,7 +36,7 @@ Si QA falla, su salida vuelve a desarrollo. Hay un máximo de **4 iteraciones po
 - Un commit por tarea, únicamente con QA en pass, usando Conventional Commits (`feat:`, `fix:`, `doc:`, `refactor:`, `chore:`).
 - Todos los commits llevan signoff: `git commit -s`. El trailer `Signed-off-by:` es obligatorio.
 - Al cerrar el bloque, con toda la suite en verde, se abre una PR con `gh pr create` contra `main` usando la plantilla de `.github/pull_request_template.md`.
-- La PR se revisa y se fusiona con **squash merge**.
+- La PR se revisa y su fusión la realiza el responsable de la revisión (no se especifica el método de fusión).
 
 ## Comprobaciones antes de commitear
 
@@ -56,4 +56,4 @@ git status
 - `openspec validate --strict` en verde.
 - Flujo manual verificado desde el frontend servido como estáticos por un servidor web externo, incluidos CORS y actualización de tokens tras reinicio.
 - Documentación actualizada y sin secretos versionados.
-- PR fusionada con squash merge y cambio archivado al final.
+- PR revisada y fusionada por el responsable de la revisión y cambio archivado al final.

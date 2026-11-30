@@ -47,7 +47,7 @@ El aislamiento es deliberado: el agente de desarrollo no ve los tests para que l
   ```
 
 - La descripción incluye el resumen, las tareas cubiertas, el resultado de `npm test` en `votos/` y `censo/`, el resultado de `openspec validate --strict` y la Definition of Done marcada.
-- No se abre PR con tests en rojo. Se revisa y se fusiona con squash merge para mantener `main` lineal.
+- No se abre PR con tests en rojo. La revisión y la fusión las realiza el responsable de la revisión (no se especifica el método de fusión).
 
 ## Comandos
 
@@ -68,5 +68,5 @@ openspec validate sistema-apoyo-mesas-electorales --strict
 - Flujo manual verificado desde `frontend/` servido como estáticos por un servidor web externo, incluidos CORS y actualización de tokens tras reinicio.
 - Documentación actualizada (`votos/README.md`, `censo/README.md`, `frontend/`, `votos/docs/`, `censo/docs/`).
 - Sin secretos ni `votos/data/votos.json` versionados.
-- PR revisada y fusionada con squash merge.
+- PR revisada y fusionada por el responsable de la revisión.
 - Cambio archivado con `openspec archive` al final del trabajo.

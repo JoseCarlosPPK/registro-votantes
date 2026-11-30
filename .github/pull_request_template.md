@@ -22,7 +22,7 @@
 - [ ] QA en pass para cada tarea (salida no persistida)
 - [ ] Documentación actualizada (`README.md`, `docs/`, `frontend/`)
 - [ ] Sin secretos ni `votos/data/votos.json` versionados
-- [ ] Rama del bloque limpia y lista para squash merge
+- [ ] Rama del bloque limpia y lista para revisión y fusión (el método de fusión lo decide el responsable)
 
 ## Notas para la revisión
 
