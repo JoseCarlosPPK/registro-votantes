@@ -8,7 +8,7 @@ const path = require('node:path');
 const DATA_PATH = path.join(__dirname, '..', '..', 'data', 'censo.json');
 
 const REQUIRED_FIELDS = ['dni', 'nombre', 'apellidos', 'direccion', 'fechaNacimiento'];
-const FECHA_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const FECHA_PATTERN = /^\d{2}-\d{2}-\d{4}$/;
 const DNI_CON_COINCIDENCIA = '12345678Z';
 const DNI_SIN_COINCIDENCIA = '00000000X';
 
@@ -21,13 +21,19 @@ function normalizeDni(dni) {
 }
 
 function esFechaReal(valor) {
-  const fecha = new Date(`${valor}T00:00:00Z`);
-
-  if (Number.isNaN(fecha.getTime())) {
-    return false;
-  }
-
-  return fecha.toISOString().slice(0, 10) === valor;
+  const match = /^(\d{2})-(\d{2})-(\d{4})$/.exec(valor);
+  if (!match) return false;
+  const dia = Number(match[1]);
+  const mes = Number(match[2]);
+  const anio = Number(match[3]);
+  const fecha = new Date(Date.UTC(anio, mes - 1, dia));
+  if (Number.isNaN(fecha.getTime())) return false;
+  // round-trip exacto para rechazar fechas inexistentes (31-02-..., etc.)
+  return (
+    fecha.getUTCDate() === dia &&
+    fecha.getUTCMonth() + 1 === mes &&
+    fecha.getUTCFullYear() === anio
+  );
 }
 
 test('el archivo censo/data/censo.json existe', () => {
@@ -73,7 +79,7 @@ test('cada persona tiene los cinco campos como cadenas no vacías', () => {
   });
 });
 
-test('cada fechaNacimiento tiene formato AAAA-MM-DD y es una fecha real', () => {
+test('cada fechaNacimiento tiene formato DD-MM-AAAA y es una fecha real', () => {
   const censo = loadCenso();
 
   censo.forEach((persona) => {

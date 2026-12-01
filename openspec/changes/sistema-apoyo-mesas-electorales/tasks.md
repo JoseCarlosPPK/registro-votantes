@@ -25,7 +25,7 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 
 ## 2. Datos del censo y API del censo
 
-- [x] 2.1 Crear `censo/data/censo.json` con al menos 10 personas ficticias que incluyan `dni`, `nombre`, `apellidos`, `direccion` y `fechaNacimiento` en formato `AAAA-MM-DD`. Verificar que el archivo parsea como JSON, que cada registro tiene los cinco campos y que no hay DNIs duplicados.
+- [x] 2.1 Crear `censo/data/censo.json` con al menos 10 personas ficticias que incluyan `dni`, `nombre`, `apellidos`, `direccion` y `fechaNacimiento` en formato `DD-MM-AAAA`. Verificar que el archivo parsea como JSON, que cada registro tiene los cinco campos y que no hay DNIs duplicados.
 - [x] 2.2 Implementar el repositorio del censo con normalización `trim()` + mayúsculas, búsqueda por DNI y lectura de solo lectura. Verificar con pruebas unitarias de coincidencia exacta, espacios exteriores, letra minúscula y DNI inexistente.
 - [x] 2.3 Implementar la app de censo con `GET /censo?dni=...`, autenticación `Authorization: Bearer` con el token generado al arrancar, CORS restringido a `FRONTEND_ORIGIN`, preflight `OPTIONS` y rechazo: `501 {"error": "Not implemented"}` para `GET /censo` sin `dni`, con `dni` vacío o con parámetros adicionales; `404 {"error": "Not found"}` para cualquier otra ruta o método. No debe depender de la API de votos. Verificar con pruebas HTTP: 200 con `total`/`personas`, 401 sin token o con token incorrecto, 501 en consulta no soportada, 404 en ruta/método no soportado y 204 en preflight.
 - [x] 2.4 Documentar el contrato de la API del censo en `censo/docs/censo-api.md` con ejemplos de petición y respuesta, errores 401, 501 y 404, cómo obtener el token de la consola y que la API es una simulación sustituible por cualquier endpoint que devuelva el mismo contrato. Verificar que los ejemplos `curl` del documento funcionan contra el servidor arrancado.
@@ -40,7 +40,7 @@ Cada bloque de tareas se trabaja en una rama `dev_<nombre_del_bloque>`. Al termi
 
 ## 4. Exportación CSV
 
-- [x] 4.1 Implementar el serializador CSV con cabecera `dni,hora`, una fila por voto, orden por hora ascendente y escapado RFC 4180 de comas, comillas y saltos de línea. Verificar con pruebas unitarias de CSV vacío, varios votos y valores con caracteres especiales.
+- [x] 4.1 Implementar el serializador CSV con cabecera `DNI,fecha,hora,minuto,segundo`, una fila por voto, orden por hora ascendente y escapado RFC 4180 de comas, comillas y saltos de línea. Verificar con pruebas unitarias de CSV vacío, varios votos y valores con caracteres especiales.
 - [x] 4.2 Implementar el cálculo del nombre `votaciones_DD_MM_AAAA.csv` usando la fecha en `Europe/Madrid` y un reloj inyectable. Verificar con pruebas para el 27/11/2026 y para las 00:30 locales, comprobando que no se usa la fecha UTC.
 - [x] 4.3 Implementar `GET /votos/export` con autenticación, `Content-Type: text/csv; charset=utf-8`, `Content-Disposition: attachment` con el nombre calculado y cuerpo CSV. Verificar con pruebas HTTP de descarga correcta, cabecera de archivo, 401 sin token, que `GET /votos/export` se resuelve como exportación y no como un DNI, y que el preflight CORS responde 204.
 - [x] 4.4 Ampliar `votos/docs/votos-api.md` con el endpoint de exportación, formato del CSV y nombre del archivo. Verificar que el ejemplo de descarga produce un archivo con la cabecera y las filas esperadas.

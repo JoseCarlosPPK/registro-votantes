@@ -40,7 +40,7 @@ function createCensoApp({
    // para dar precedencia a la respuesta 204 sobre 404/401/501.
    app.use(
       cors({
-         origin: true,
+         origin: frontendOrigin,
          methods: ['GET', 'POST', 'OPTIONS'],
          allowedHeaders: ['Authorization', 'Content-Type'],
          preflightContinue: true,

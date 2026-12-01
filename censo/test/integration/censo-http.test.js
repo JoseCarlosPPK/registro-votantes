@@ -14,7 +14,7 @@ const PERSONA_ANA = {
   nombre: 'Ana',
   apellidos: 'García Pérez',
   direccion: 'Calle Mayor 1',
-  fechaNacimiento: '1990-01-15',
+  fechaNacimiento: '15-01-1990',
 };
 
 const PERSONA_LUIS = {
@@ -22,7 +22,7 @@ const PERSONA_LUIS = {
   nombre: 'Luis',
   apellidos: 'Martínez Ruiz',
   direccion: 'Avenida Sur 2',
-  fechaNacimiento: '1985-06-30',
+  fechaNacimiento: '30-06-1985',
 };
 
 const PERSONAS_CENSO = [PERSONA_ANA, PERSONA_LUIS];
@@ -59,7 +59,7 @@ test('GET /censo?dni= con un DNI existente devuelve 200 con total 1 y la persona
 
   const [persona] = body.personas;
   assert.deepEqual(Object.keys(persona).sort(), CAMPOS_PERSONA);
-  assert.match(persona.fechaNacimiento, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(persona.fechaNacimiento, /^\d{2}-\d{2}-\d{4}$/);
 });
 
 test('GET /censo?dni= con un DNI inexistente devuelve 200 con total 0 y personas vacío', async (t) => {

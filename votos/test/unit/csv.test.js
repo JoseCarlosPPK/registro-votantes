@@ -3,13 +3,22 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { serializeVotosCsv } = require('../../csv');
+const { serializeVotosCsv, splitIsoHora } = require('../../csv');
 
-test('CSV vacío produce solo la cabecera dni,hora', () => {
-  assert.equal(serializeVotosCsv([]), 'dni,hora\n');
+test('CSV vacío produce solo la cabecera DNI,fecha,hora,minuto,segundo', () => {
+  assert.equal(serializeVotosCsv([]), 'DNI,fecha,hora,minuto,segundo\n');
 });
 
-test('una fila por voto, orden por hora ascendente, independientemente del orden de entrada', () => {
+test('splitIsoHora divide la marca temporal ISO UTC en fecha/hora/minuto/segundo', () => {
+  assert.deepEqual(splitIsoHora('2026-11-27T09:15:30.000Z'), {
+    fecha: '27-11-2026',
+    hora: '09',
+    minuto: '15',
+    segundo: '30',
+  });
+});
+
+test('una fila por voto, orden por marca temporal ascendente, independientemente del orden de entrada', () => {
   const votos = [
     { dni: 'BBBBBBBBX', hora: '2026-11-27T09:15:30.000Z' },
     { dni: 'AAAAAAAAX', hora: '2026-11-27T09:15:29.000Z' },
@@ -19,10 +28,10 @@ test('una fila por voto, orden por hora ascendente, independientemente del orden
   const csv = serializeVotosCsv(votos);
   assert.equal(
     csv,
-    'dni,hora\n' +
-      'AAAAAAAAX,2026-11-27T09:15:29.000Z\n' +
-      'BBBBBBBBX,2026-11-27T09:15:30.000Z\n' +
-      'CCCCCCCCX,2026-11-27T09:15:31.000Z\n',
+    'DNI,fecha,hora,minuto,segundo\n' +
+      'AAAAAAAAX,27-11-2026,09,15,29\n' +
+      'BBBBBBBBX,27-11-2026,09,15,30\n' +
+      'CCCCCCCCX,27-11-2026,09,15,31\n',
   );
 });
 
@@ -33,8 +42,8 @@ test('orden estable por hora con ISO y segundos iguales', () => {
   ]);
   const lines = csv.trimEnd().split('\n');
   assert.equal(lines.length, 3);
-  assert.equal(lines[1], 'A,2026-11-27T09:15:30.000Z');
-  assert.equal(lines[2], 'B,2026-11-27T09:15:30.000Z');
+  assert.equal(lines[1], 'A,27-11-2026,09,15,30');
+  assert.equal(lines[2], 'B,27-11-2026,09,15,30');
 });
 
 test('escapado RFC 4180: comas, comillas y saltos de línea', () => {
@@ -45,14 +54,19 @@ test('escapado RFC 4180: comas, comillas y saltos de línea', () => {
     { dni: 'ret\r\nsalto', hora: '2026-11-27T09:15:33.000Z' },
   ]);
 
-  assert.ok(csv.startsWith('dni,hora\n'));
-  assert.ok(csv.includes('"a,b",2026-11-27T09:15:30.000Z'));
-  assert.ok(csv.includes('"dice ""hola""",2026-11-27T09:15:31.000Z'));
-  assert.ok(csv.includes('"linea1\nlinea2",2026-11-27T09:15:32.000Z'));
-  assert.ok(csv.includes('"ret\r\nsalto",2026-11-27T09:15:33.000Z'));
+  assert.ok(csv.startsWith('DNI,fecha,hora,minuto,segundo\n'));
+  assert.ok(csv.includes('"a,b",27-11-2026,09,15,30'));
+  assert.ok(csv.includes('"dice ""hola""",27-11-2026,09,15,31'));
+  assert.ok(csv.includes('"linea1\nlinea2",27-11-2026,09,15,32'));
+  assert.ok(csv.includes('"ret\r\nsalto",27-11-2026,09,15,33'));
 });
 
 test('valores nulos se exportan como cadena vacía', () => {
   const csv = serializeVotosCsv([{ dni: null, hora: undefined }]);
-  assert.equal(csv, 'dni,hora\n,\n');
+  assert.equal(csv, 'DNI,fecha,hora,minuto,segundo\n,,,,\n');
+});
+
+test('marca temporal inválida produce campos vacíos', () => {
+  const csv = serializeVotosCsv([{ dni: 'X', hora: 'no-es-fecha' }]);
+  assert.equal(csv, 'DNI,fecha,hora,minuto,segundo\nX,,,,\n');
 });
